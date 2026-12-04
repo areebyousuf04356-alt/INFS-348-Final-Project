@@ -10,6 +10,7 @@ The system uses:
 - **SHAP** to identify the features contributing to each prediction.
 - **OpenAI API** to generate clear, natural-language explanations.
 - **Python** to coordinate the prediction, explanation, and language model components.
+- **Gradio** to provide an interactive demonstration interface.
 
 ## 2. Project Objectives
 
@@ -39,8 +40,9 @@ The agent follows a sequential workflow:
 3. **Explanation Tool:** Uses SHAP to identify the most influential features and their contributions.
 4. **AI Agent:** Combines the prediction and SHAP results and sends them to an OpenAI language model.
 5. **Natural-Language Output:** Returns an understandable assessment of the prediction and its contributing factors.
+6. **Gradio interface**: Provides an interactive way to demonstrate the agent.
 
-The trained model, prediction tool, explanation tool, and language model remain separate components.
+The trained model, prediction tool, explanation tool, language model, and user interface remain separate components.
 
 ## 5. Repository Structure
 
@@ -57,7 +59,8 @@ credit-card-fraud-agent/
 │   └── Agent/
 │       ├── prediction_tool.py
 │       ├── explanation_tool.py
-│       └── agent.py
+│       ├── agent.py
+│       └── app.py
 │
 ├── .gitignore
 ├── Requirements.txt
@@ -121,6 +124,7 @@ Run the notebook cells in order to:
 5. Test fraudulent and legitimate transactions.
 6. Run randomized tests containing both transaction classes.
 7. Review fraud probabilities, classifications, SHAP contributions, and AI-generated explanations.
+8. Launch the Gradio application defined in SRC/Agent/app.py.
 
 The agent can also be imported into another Python script:
 
